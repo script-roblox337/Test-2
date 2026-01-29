@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kho Dữ Liệu Cá Nhân</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0078d4;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    #upload-area {
+      border: 2px dashed #aaa;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    #upload-area:hover {
+      border-color: #0078d4;
+      background: #eef6ff;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    #fileList {
+      list-style: none;
+      padding: 0;
+    }
+
+    #fileList li {
+      padding: 8px 10px;
+      margin: 5px 0;
+      background: #f0f0f0;
+      border-radius: 5px;
+    }
+
+    .progress-bar {
+      height: 20px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #0078d4;
+      transition: width 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📁 Kho Dữ Liệu Cá Nhân</h1>
+  <p>Lưu trữ tối đa 1TB tệp, hình ảnh và video</p>
+</header>
+
+<main>
+  <h2>➕ Tải tệp lên</h2>
+  <div id="upload-area" onclick="document.getElementById('fileInput').click();">
+    Bấm để chọn tệp (hoặc kéo thả vào đây)
+    <input type="file" id="fileInput" multiple>
+  </div>
+
+  <ul id="fileList"></ul>
+
+  <h3>Dung lượng đã dùng:</h3>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <p id="usedSpace">0 MB / 1024 GB</p>
+</main>
+
+<footer>
+  &copy; 2025 KhoDulieu.me | Dung lượng tối đa 1TB
+</footer>
+
+<script>
+  const fileInput = document.getElementById("fileInput");
+  const fileList = document.getElementById("fileList");
+  const usedSpace = document.getElementById("usedSpace");
+  const progressFill = document.getElementById("progressFill");
+
+  let totalSize = 0; // bytes
+
+  function formatBytes(bytes) {
+    if (bytes >= 1e9) return (bytes / 1e9).toFixed(2) + ' GB';
+    if (bytes >= 1e6) return (bytes / 1e6).toFixed(2) + ' MB';
+    return (bytes / 1e3).toFixed(2) + ' KB';
+  }
+
+  fileInput.addEventListener("change", () => {
+    Array.from(fileInput.files).forEach(file => {
+      const li = document.createElement("li");
+      li.textContent = `${file.name} (${formatBytes(file.size)})`;
+      fileList.appendChild(li);
+
+      totalSize += file.size;
+      let percent = Math.min((totalSize / (1024 ** 4)) * 100, 100); // 1TB = 1024^4 bytes
+      progressFill.style.width = percent + "%";
+      usedSpace.textContent = formatBytes(totalSize) + " / 1024 GB";
+    });
+  });
+</script>
+
+</body>
+</html>
